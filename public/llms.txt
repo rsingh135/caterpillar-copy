@@ -1,17 +1,18 @@
-# Caterpillar Machine Mode Demo
+# Caterpillar Machine Mode
 
-This site is a futuristic, machine-first frontend inspired by Caterpillar corporate structure and Parallel-style interface patterns.
+Machine-first, agent-friendly frontend experience inspired by Caterpillar corporate structure.
 
 ## Primary routes
-- /machine: machine-first console UX
-- /human: narrative human-mode UX
-- /ai: operation table for AI interfaces
+- /machine
+- /human
+- /ai
 
 ## Supported interfaces
-- Chat console (mock responses)
-- Voice input (browser speech API where available)
-- Theme switching (midnight, cat-yellow, graphite)
-- Feedback capture (browser localStorage)
+- Chat (mocked-local-console)
+- Voice (browser-speech-api)
+- Theme (midnight, cat-yellow, graphite)
+- Feedback (localStorage)
+- Command palette (Cmd/Ctrl+K)
 
 ## Intended agent operations
 - product.search
@@ -19,6 +20,11 @@ This site is a futuristic, machine-first frontend inspired by Caterpillar corpor
 - sustainability.inspect
 - feedback.capture
 
+## Agent endpoints
+- Capability map (/api/agent.json)
+- OpenAPI (/openapi.json)
+- Plugin manifest (/.well-known/ai-plugin.json)
+
 ## Notes
-- Demo contains no backend agent execution.
-- Metadata also available at /ai-index.json.
+- Demo currently uses frontend-only mocked operation execution.
+- Canonical machine manifest is available at /ai-index.json.

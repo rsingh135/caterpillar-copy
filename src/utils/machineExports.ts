@@ -1,4 +1,4 @@
-import { aiOperations } from '../data/siteContent'
+import { agentRoutes, aiIndexBase, aiOperations, type AiIndexPayload } from '../data/siteContent'
 
 export function downloadJson(filename: string, value: unknown) {
   const blob = new Blob([JSON.stringify(value, null, 2)], {
@@ -22,34 +22,41 @@ export function downloadText(filename: string, value: string) {
   URL.revokeObjectURL(url)
 }
 
-export function buildAiIndexPayload() {
+export function buildAiIndexPayload(): AiIndexPayload {
   return {
-    site: {
-      name: 'Caterpillar Machine Mode',
-      version: '2.0.0',
-      mode: 'frontend-only',
-      routes: ['/machine', '/human', '/ai'],
-      generatedAt: new Date().toISOString(),
-    },
-    interfaces: {
-      chat: 'mocked local console',
-      voice: 'Web Speech API with text fallback',
-      theme: ['midnight', 'cat-yellow', 'graphite'],
-      feedback: 'localStorage-backed',
-      commandPalette: 'keyboard and click-triggered',
-    },
+    ...aiIndexBase,
     operations: aiOperations,
   }
 }
 
 export function buildLlmsText() {
+  const payload = buildAiIndexPayload()
   return [
-    '# CAT Machine Mode',
+    '# Caterpillar Machine Mode',
     '',
-    'Routes: /machine, /human, /ai',
-    `Operations: ${aiOperations.map((item) => item.operation).join(', ')}`,
-    'Theme options: midnight, cat-yellow, graphite',
-    'Interfaces: chat, voice, feedback, command palette',
+    'Machine-first, agent-friendly frontend experience inspired by Caterpillar corporate structure.',
+    '',
+    '## Primary routes',
+    ...agentRoutes.map((route) => `- ${route}`),
+    '',
+    '## Supported interfaces',
+    `- Chat (${payload.interfaces.chat.type})`,
+    `- Voice (${payload.interfaces.voice.type})`,
+    `- Theme (${payload.interfaces.theme.options.join(', ')})`,
+    `- Feedback (${payload.interfaces.feedback.storage})`,
+    `- Command palette (${payload.interfaces.commandPalette.trigger})`,
+    '',
+    '## Intended agent operations',
+    ...aiOperations.map((item) => `- ${item.operation}`),
+    '',
+    '## Agent endpoints',
+    `- Capability map (${payload.agentEndpoints.capabilityMap})`,
+    `- OpenAPI (${payload.agentEndpoints.openApi})`,
+    `- Plugin manifest (${payload.agentEndpoints.pluginManifest})`,
+    '',
+    '## Notes',
+    '- Demo currently uses frontend-only mocked operation execution.',
+    '- Canonical machine manifest is available at /ai-index.json.',
     '',
   ].join('\n')
 }

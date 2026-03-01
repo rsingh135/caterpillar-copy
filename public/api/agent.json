@@ -1,0 +1,29 @@
+{
+  "name": "Caterpillar Machine Mode Agent Endpoint",
+  "version": "1.0.0",
+  "basePath": "/api",
+  "capabilities": [
+    {
+      "operationId": "agent.command.run",
+      "method": "POST",
+      "path": "/api/agent/command",
+      "description": "Run a machine command and return structured interpretation.",
+      "requestSchemaRef": "#/components/schemas/CommandRequest",
+      "responseSchemaRef": "#/components/schemas/CommandResponse"
+    },
+    {
+      "operationId": "agent.feedback.capture",
+      "method": "POST",
+      "path": "/api/agent/feedback",
+      "description": "Submit user feedback in a machine-readable format.",
+      "requestSchemaRef": "#/components/schemas/FeedbackRequest",
+      "responseSchemaRef": "#/components/schemas/FeedbackResponse"
+    }
+  ],
+  "artifactLinks": {
+    "aiIndex": "/ai-index.json",
+    "llms": "/llms.txt",
+    "openapi": "/openapi.json",
+    "pluginManifest": "/.well-known/ai-plugin.json"
+  }
+}

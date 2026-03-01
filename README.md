@@ -1,73 +1,135 @@
-# React + TypeScript + Vite
+# Caterpillar Machine Mode
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript + Vite project that recreates Caterpillar-style information architecture with a futuristic machine-first interface, optimized for both humans and AI agents.
 
-Currently, two official plugins are available:
+## Product Scope
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `Machine` mode with command-oriented UX and deterministic task flows
+- `Human` mode with narrative browsing and resource discovery
+- `AI Index` mode exposing operation contracts and machine artifacts
+- Voice input, theme switching, command palette, and structured feedback capture
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/App.tsx`: app shell, global navigation, keyboard shortcuts, route orchestration
+- `src/pages/MachinePage.tsx`: machine-first workflow and operations hub
+- `src/pages/HumanPage.tsx`: human browsing presentation
+- `src/pages/AiPage.tsx`: operation index and artifact export controls
+- `src/components/*`: reusable UI modules (`AgentConsole`, `CommandPalette`, `CatHeader`, etc.)
+- `src/data/siteContent.ts`: typed source of truth for content and operation metadata
+- `src/api/agentApi.ts`: API abstraction layer for command execution (mocked runtime)
+- `src/utils/machineExports.ts`: machine artifact builders/download helpers
+- `src/utils/telemetry.ts`: typed telemetry event tracking
+- `public/ai-index.json`: canonical machine manifest
+- `public/llms.txt`: LLM-readable site summary
+- `public/api/agent.json`: agent capability map endpoint
+- `public/openapi.json`: OpenAPI contract with request/response schemas
+- `public/.well-known/ai-plugin.json`: plugin-style machine manifest
+- `public/robots.txt`, `public/sitemap.xml`: discoverability assets
 
-## Expanding the ESLint configuration
+## Agent Contracts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### `ai-index.json`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Contains:
+- site metadata (`name`, `version`, `routes`, `inspiration`)
+- interface map (`chat`, `voice`, `theme`, `feedback`, `commandPalette`)
+- typed operation definitions (`operation`, `description`, `output`)
+- content domains for machine discovery
+- agent endpoint map (`capabilityMap`, `openApi`, `pluginManifest`)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### `llms.txt`
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Contains:
+- primary routes
+- supported interfaces
+- intended operations
+- notes about frontend-only mock execution and artifact locations
+
+### Operation Execution Path
+
+1. UI triggers a command (`MachinePage`, `OperationsHub`, `CommandPalette`, `AgentConsole`)
+2. Command is routed through `src/api/agentApi.ts`
+3. Response is returned to `AgentConsole` and rendered in conversation log
+
+## Telemetry Model
+
+Local telemetry events are stored in browser localStorage under `cat.telemetry.events`.
+
+Current event names:
+- `command.run`
+- `command.palette.open`
+- `metadata.export.ai_index`
+- `metadata.copy.llms`
+- `feedback.submit`
+- `feedback.export`
+- `feedback.clear`
+- `voice.start`
+- `voice.error`
+
+## Setup
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Production checks:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run lint
 ```
+
+## Requirements-Based Validation Checklist
+
+Use this checklist to validate AI-agent-friendly readiness after changes.
+
+### 1) Semantic HTML + Accessibility
+
+- [ ] Landmarks are present (`header`, `nav`, `main`, `section`, `footer` where applicable)
+- [ ] Heading hierarchy is logical (single `h1` per page-level view)
+- [ ] Skip link works and lands on `#app-main`
+- [ ] Command palette is keyboard operable (open, tab cycle, escape close)
+- [ ] Interactive controls have clear accessible names
+
+### 2) Structured Data
+
+- [ ] JSON-LD scripts render on app shell and core pages
+- [ ] `Organization` and `WebSite` schema validate
+- [ ] Machine page schema includes `CollectionPage`, `Product`, and `Offer` entities aligned to visible content
+- [ ] AI index page schema describes operation list
+
+### 3) Discoverability
+
+- [ ] `public/robots.txt` exists and allows crawling
+- [ ] `public/sitemap.xml` includes core routes and machine artifacts
+- [ ] `index.html` includes canonical + social metadata
+- [ ] Important content remains visible without requiring multi-step interactions
+
+### 4) Contract Consistency
+
+- [ ] `public/ai-index.json` matches typed source shape in `siteContent.ts`
+- [ ] `public/llms.txt` reflects current routes/interfaces/operations
+- [ ] Exported artifacts from UI match canonical artifacts semantically
+
+### 5) API Abstraction + Telemetry
+
+- [ ] Command execution flows through `src/api/agentApi.ts` (not in-component heuristics)
+- [ ] `/api/agent.json`, `/openapi.json`, and `/.well-known/ai-plugin.json` are available
+- [ ] Telemetry events are recorded for command, palette, export, feedback, and voice actions
+- [ ] Telemetry payloads are typed and parseable
+
+### 6) Build Hygiene
+
+- [ ] `npm run build` passes
+- [ ] `npm run lint` passes
+- [ ] `ReadLints` reports no new diagnostics
+
+## Deployment Notes
+
+- Replace `https://example.com` values in:
+  - `index.html` canonical/OG metadata
+  - `public/sitemap.xml`
+  - `public/robots.txt` sitemap URL
+- Keep `public/ai-index.json` and `public/llms.txt` in sync with `src/data/siteContent.ts` changes.

@@ -1,10 +1,6 @@
 import { featuredResources, newsItems, quickLinks, signalCards } from '../data/siteContent'
 
 function HumanPage() {
-  const openExternal = (href: string) => {
-    window.open(href, '_blank', 'noopener,noreferrer')
-  }
-
   return (
     <div className="human-layout">
       <section className="human-hero">
@@ -30,9 +26,9 @@ function HumanPage() {
         <h2>Key Destinations</h2>
         <div className="quick-links-row">
           {quickLinks.map((item) => (
-            <button key={item.label} type="button" onClick={() => openExternal(item.href)}>
+            <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">
               {item.label}
-            </button>
+            </a>
           ))}
         </div>
       </section>
@@ -43,9 +39,9 @@ function HumanPage() {
             <article key={item.title} className="human-card">
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
-              <button type="button" onClick={() => openExternal(item.href)}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
                 Learn more
-              </button>
+              </a>
             </article>
           ))}
         </div>
@@ -56,9 +52,9 @@ function HumanPage() {
           {newsItems.map((item) => (
             <li key={item.title}>
               <strong>{item.date}</strong> - {item.title}{' '}
-              <button type="button" onClick={() => openExternal(item.href)}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
                 View
-              </button>
+              </a>
             </li>
           ))}
         </ul>

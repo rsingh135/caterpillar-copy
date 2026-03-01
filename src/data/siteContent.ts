@@ -53,6 +53,30 @@ export type AiOperation = {
   output: string
 }
 
+export type AiIndexPayload = {
+  site: {
+    name: string
+    version: string
+    mode: 'frontend-only'
+    routes: string[]
+    inspiration: string[]
+  }
+  interfaces: {
+    chat: { type: string; entrypoint: string }
+    voice: { type: string; fallback: string }
+    theme: { storage: string; options: ThemeName[] }
+    feedback: { storage: string; entrypoint: string }
+    commandPalette: { trigger: string; entrypoint: string }
+  }
+  operations: AiOperation[]
+  contentDomains: string[]
+  agentEndpoints: {
+    capabilityMap: string
+    openApi: string
+    pluginManifest: string
+  }
+}
+
 export const themeOptions: ThemeOption[] = [
   { id: 'midnight', label: 'Midnight', accent: '#f0c90b' },
   { id: 'cat-yellow', label: 'Cat Yellow', accent: '#ffcc00' },
@@ -244,6 +268,53 @@ export const aiOperations: AiOperation[] = [
     output: 'feedbackId, sentiment, submittedAt',
   },
 ]
+
+export const agentRoutes = ['/machine', '/human', '/ai'] as const
+
+export const aiContentDomains = [
+  'products-services',
+  'sustainability',
+  'investors-news',
+  'careers-culture',
+]
+
+export const aiIndexBase: Omit<AiIndexPayload, 'operations'> = {
+  site: {
+    name: 'Caterpillar Machine Mode',
+    version: '2.1.0',
+    mode: 'frontend-only',
+    routes: [...agentRoutes],
+    inspiration: ['https://www.caterpillar.com/', 'https://parallel.ai/'],
+  },
+  interfaces: {
+    chat: {
+      type: 'mocked-local-console',
+      entrypoint: '/machine',
+    },
+    voice: {
+      type: 'browser-speech-api',
+      fallback: 'text-input',
+    },
+    theme: {
+      storage: 'localStorage',
+      options: ['midnight', 'cat-yellow', 'graphite'],
+    },
+    feedback: {
+      storage: 'localStorage',
+      entrypoint: '/machine',
+    },
+    commandPalette: {
+      trigger: 'Cmd/Ctrl+K',
+      entrypoint: '/machine',
+    },
+  },
+  contentDomains: aiContentDomains,
+  agentEndpoints: {
+    capabilityMap: '/api/agent.json',
+    openApi: '/openapi.json',
+    pluginManifest: '/.well-known/ai-plugin.json',
+  },
+}
 
 export const taskCards: TaskCard[] = [
   {

@@ -7,7 +7,9 @@ import ThemeSwitcher from './components/ThemeSwitcher'
 import UtilityBar from './components/UtilityBar'
 import CatHeader from './components/CatHeader'
 import CommandPalette from './components/CommandPalette'
+import JsonLd from './components/JsonLd'
 import { aiOperations, heroCommands, themeOptions, type ThemeName } from './data/siteContent'
+import { trackEvent } from './utils/telemetry'
 
 function AppShell() {
   const navigate = useNavigate()
@@ -35,6 +37,7 @@ function AppShell() {
 
       if (isShortcut) {
         event.preventDefault()
+        trackEvent('command.palette.open', { source: 'keyboard' })
         setPaletteOpen(true)
       }
       if (event.key === 'Escape') {
@@ -72,8 +75,48 @@ function AppShell() {
     return [...routeItems, ...commandItems, ...operationItems]
   }, [navigate])
 
+  const siteOrigin =
+    typeof window !== 'undefined' ? window.location.origin : 'https://www.caterpillar.com'
+
+  const organizationSchema = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Caterpillar Machine Mode',
+      url: siteOrigin,
+      parentOrganization: {
+        '@type': 'Organization',
+        name: 'Caterpillar Inc.',
+        url: 'https://www.caterpillar.com/',
+      },
+      sameAs: [
+        'https://www.linkedin.com/company/caterpillar-inc',
+        'https://www.youtube.com/channel/UCetJvfhHNboF_Tl3auMOs5w',
+      ],
+    }),
+    [siteOrigin],
+  )
+
+  const websiteSchema = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Caterpillar Machine Mode',
+      url: siteOrigin,
+      inLanguage: 'en',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${siteOrigin}/machine?cmd={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    }),
+    [siteOrigin],
+  )
+
   return (
     <div className="app-shell">
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={websiteSchema} />
       <UtilityBar />
       <CatHeader
         onSearchCommand={(command) => navigate(`/machine?cmd=${encodeURIComponent(command)}`)}
@@ -97,7 +140,7 @@ function AppShell() {
         </nav>
         <ThemeSwitcher selectedTheme={theme} onThemeChange={setTheme} />
       </header>
-      <main className="page-shell">
+      <main id="app-main" className="page-shell">
         <Routes>
           <Route path="/" element={<MachinePage onOpenPalette={() => setPaletteOpen(true)} />} />
           <Route

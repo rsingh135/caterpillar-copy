@@ -1,9 +1,34 @@
 import { aiOperations } from '../data/siteContent'
+import JsonLd from '../components/JsonLd'
 import { buildAiIndexPayload, buildLlmsText, downloadJson, downloadText } from '../utils/machineExports'
 
 function AiPage() {
+  const siteOrigin =
+    typeof window !== 'undefined' ? window.location.origin : 'https://www.caterpillar.com'
+
+  const operationsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'AI Interface Index',
+    url: `${siteOrigin}/ai`,
+    mainEntity: {
+      '@type': 'ItemList',
+      name: 'AI Operations',
+      itemListElement: aiOperations.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'DefinedTerm',
+          name: item.operation,
+          description: `${item.description} Output: ${item.output}`,
+        },
+      })),
+    },
+  }
+
   return (
     <div className="ai-layout">
+      <JsonLd data={operationsSchema} />
       <section className="ai-hero">
         <h1>AI Interface Index</h1>
         <p>
@@ -17,6 +42,17 @@ function AiPage() {
           <button type="button" className="cta-secondary" onClick={() => downloadText('llms.txt', buildLlmsText())}>
             Download llms.txt
           </button>
+        </div>
+        <div className="quick-links-row">
+          <a href="/api/agent.json" target="_blank" rel="noopener noreferrer">
+            Agent Capability Map
+          </a>
+          <a href="/openapi.json" target="_blank" rel="noopener noreferrer">
+            OpenAPI Spec
+          </a>
+          <a href="/.well-known/ai-plugin.json" target="_blank" rel="noopener noreferrer">
+            AI Plugin Manifest
+          </a>
         </div>
       </section>
       <section>

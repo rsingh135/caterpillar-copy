@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Caterpillar Machine Mode Agent API",
+  "name_for_model": "caterpillar_machine_mode",
+  "description_for_human": "Machine-friendly interface for browsing Caterpillar-inspired equipment, news, and sustainability data.",
+  "description_for_model": "Use this API to discover route metadata, run command-oriented lookups, and capture feedback with structured responses.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://example.com/openapi.json"
+  },
+  "logo_url": "https://example.com/vite.svg",
+  "contact_email": "hello@example.com",
+  "legal_info_url": "https://example.com/"
+}

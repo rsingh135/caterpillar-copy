@@ -33,29 +33,25 @@ function CatHeader({ onSearchCommand }: CatHeaderProps) {
           />
           <button type="submit">Search</button>
         </form>
-        <button
-          type="button"
+        <a
           className="cat-contact"
-          onClick={() =>
-            window.open(
-              'https://www.caterpillar.com/en/news/media-contacts.html',
-              '_blank',
-              'noopener,noreferrer',
-            )
-          }
+          href="https://www.caterpillar.com/en/news/media-contacts.html"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Contact Us
-        </button>
+        </a>
       </div>
       <div className="cat-menu" aria-label="Caterpillar sections">
         {catMenuItems.map((item) => (
-          <button
+          <a
             key={item.label}
-            type="button"
-            onClick={() => window.open(item.href, '_blank', 'noopener,noreferrer')}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {item.label}
-          </button>
+          </a>
         ))}
       </div>
     </section>

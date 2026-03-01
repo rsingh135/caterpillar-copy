@@ -37,6 +37,21 @@ a {
   text-decoration: none;
 }
 
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #141414;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
 h1,
 h2,
 h3,
@@ -134,7 +149,8 @@ textarea {
 
 .cat-search button,
 .cat-contact,
-.cat-menu button {
+.cat-menu button,
+.cat-menu a {
   border: 1px solid #a8a8a8;
   border-radius: 8px;
   background: #fff;
@@ -253,9 +269,13 @@ textarea {
 .cta-primary,
 .cta-secondary,
 .signal-card button,
+.signal-card a,
 .quick-links-row button,
+.quick-links-row a,
 .news-panel button,
+.news-panel a,
 .human-section button,
+.human-section a,
 .console-input button,
 .feedback-dock button,
 .seeded-command button {
@@ -266,6 +286,8 @@ textarea {
   padding: 0.5rem 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
 }
 
 .cta-secondary {
@@ -375,6 +397,16 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.pagination-status {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--surface-soft) 80%, #000 20%);
 }
 
 .badge-list {

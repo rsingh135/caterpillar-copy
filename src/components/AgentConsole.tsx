@@ -1,5 +1,6 @@
-import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { quickReplies } from '../data/siteContent'
+import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { runAgentCommand } from '../api/agentApi'
+import { trackEvent } from '../utils/telemetry'
 
 type AgentConsoleProps = {
   seededCommand?: string
@@ -26,17 +27,6 @@ export type AgentConsoleHandle = {
   focusInput: () => void
 }
 
-function resolveMockReply(query: string) {
-  const normalized = query.toLowerCase()
-  if (normalized.includes('product')) return quickReplies.products
-  if (normalized.includes('sustain') || normalized.includes('climate')) {
-    return quickReplies.sustainability
-  }
-  if (normalized.includes('career') || normalized.includes('job')) return quickReplies.careers
-  if (normalized.includes('investor') || normalized.includes('news')) return quickReplies.investors
-  return 'Agent interpretation: this futuristic machine mode can expose structured operational data for products, sustainability, careers, and corporate updates.'
-}
-
 const AgentConsole = forwardRef<AgentConsoleHandle, AgentConsoleProps>(function AgentConsole(
   { seededCommand },
   ref,
@@ -60,35 +50,42 @@ const AgentConsole = forwardRef<AgentConsoleHandle, AgentConsoleProps>(function 
     return maybeWithWebkit.SpeechRecognition ?? maybeWithWebkit.webkitSpeechRecognition ?? null
   }, [])
 
-  const submitMessage = (text: string) => {
+  const submitMessage = useCallback(async (text: string) => {
     if (!text.trim()) return
     const userText = text.trim()
+    trackEvent('command.run', { source: 'agent_console', command: userText })
     setMessages((previousMessages) => [
       ...previousMessages,
       { role: 'user', content: userText },
-      { role: 'agent', content: resolveMockReply(userText) },
+    ])
+    const response = await runAgentCommand(userText)
+    setMessages((previousMessages) => [
+      ...previousMessages,
+      { role: 'agent', content: response.reply },
     ])
     setInput('')
-  }
+  }, [])
 
   useImperativeHandle(
     ref,
     () => ({
       runCommand(command: string) {
-        submitMessage(command)
+        void submitMessage(command)
       },
       focusInput() {
         inputRef.current?.focus()
       },
     }),
-    [],
+    [submitMessage],
   )
 
   const startVoiceInput = () => {
     if (!browserRecognition) {
+      trackEvent('voice.error', { reason: 'unavailable' })
       setVoiceError('Voice input is unavailable in this browser.')
       return
     }
+    trackEvent('voice.start')
     setVoiceError(null)
     const recognition = new browserRecognition()
     recognition.lang = 'en-US'
@@ -97,9 +94,14 @@ const AgentConsole = forwardRef<AgentConsoleHandle, AgentConsoleProps>(function 
     recognition.onresult = (event: unknown) => {
       const result = event as { results?: ArrayLike<ArrayLike<{ transcript: string }>> }
       const transcript = result.results?.[0]?.[0]?.transcript ?? ''
-      if (transcript) submitMessage(transcript)
+      if (transcript) {
+        void submitMessage(transcript)
+      }
     }
-    recognition.onerror = () => setVoiceError('Voice capture failed. Try again.')
+    recognition.onerror = () => {
+      trackEvent('voice.error', { reason: 'capture_failed' })
+      setVoiceError('Voice capture failed. Try again.')
+    }
     recognition.start()
   }
 
@@ -112,7 +114,7 @@ const AgentConsole = forwardRef<AgentConsoleHandle, AgentConsoleProps>(function 
       {seededCommand ? (
         <div className="seeded-command">
           Suggested command: <code>{seededCommand}</code>
-          <button type="button" onClick={() => submitMessage(seededCommand)}>
+          <button type="button" onClick={() => void submitMessage(seededCommand)}>
             Run command
           </button>
         </div>
@@ -128,7 +130,7 @@ const AgentConsole = forwardRef<AgentConsoleHandle, AgentConsoleProps>(function 
         className="console-input"
         onSubmit={(event) => {
           event.preventDefault()
-          submitMessage(input)
+          void submitMessage(input)
         }}
       >
         <label htmlFor="agent-query" className="sr-only">

@@ -1,12 +1,10 @@
 {
   "site": {
-    "name": "Caterpillar Machine Mode Demo",
-    "version": "1.0.0",
+    "name": "Caterpillar Machine Mode",
+    "version": "2.1.0",
     "mode": "frontend-only",
-    "inspiration": [
-      "https://www.caterpillar.com/",
-      "https://parallel.ai/"
-    ]
+    "routes": ["/machine", "/human", "/ai"],
+    "inspiration": ["https://www.caterpillar.com/", "https://parallel.ai/"]
   },
   "interfaces": {
     "chat": {
@@ -24,18 +22,43 @@
     "feedback": {
       "storage": "localStorage",
       "entrypoint": "/machine"
+    },
+    "commandPalette": {
+      "trigger": "Cmd/Ctrl+K",
+      "entrypoint": "/machine"
     }
   },
   "operations": [
-    "product.search",
-    "news.monitor",
-    "sustainability.inspect",
-    "feedback.capture"
+    {
+      "operation": "product.search",
+      "description": "Find products and service coverage by sector and region.",
+      "output": "products[], supportLinks[], confidenceScore"
+    },
+    {
+      "operation": "news.monitor",
+      "description": "Return recent corporate updates with dates and relevance tags.",
+      "output": "events[], sourceUrls[], eventTypes[]"
+    },
+    {
+      "operation": "sustainability.inspect",
+      "description": "Summarize sustainability themes and related initiatives.",
+      "output": "initiatives[], goals[], status"
+    },
+    {
+      "operation": "feedback.capture",
+      "description": "Capture visitor feedback from machine-mode interactions.",
+      "output": "feedbackId, sentiment, submittedAt"
+    }
   ],
   "contentDomains": [
     "products-services",
     "sustainability",
     "investors-news",
     "careers-culture"
-  ]
+  ],
+  "agentEndpoints": {
+    "capabilityMap": "/api/agent.json",
+    "openApi": "/openapi.json",
+    "pluginManifest": "/.well-known/ai-plugin.json"
+  }
 }

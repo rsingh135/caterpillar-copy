@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { downloadJson } from '../utils/machineExports'
+import { trackEvent } from '../utils/telemetry'
 
 type FeedbackEntry = {
   id: string
@@ -39,16 +40,19 @@ function FeedbackDock() {
     const previous = readStoredFeedback()
     const next = [...previous, nextEntry]
     localStorage.setItem(FEEDBACK_KEY, JSON.stringify(next))
+    trackEvent('feedback.submit', { sentiment })
     setSavedCount(next.length)
     setMessage('')
   }
 
   const clearFeedback = () => {
     localStorage.removeItem(FEEDBACK_KEY)
+    trackEvent('feedback.clear')
     setSavedCount(0)
   }
 
   const exportFeedback = () => {
+    trackEvent('feedback.export', { count: readStoredFeedback().length })
     downloadJson('feedback.json', readStoredFeedback())
   }
 
