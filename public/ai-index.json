@@ -1,0 +1,41 @@
+{
+  "site": {
+    "name": "Caterpillar Machine Mode Demo",
+    "version": "1.0.0",
+    "mode": "frontend-only",
+    "inspiration": [
+      "https://www.caterpillar.com/",
+      "https://parallel.ai/"
+    ]
+  },
+  "interfaces": {
+    "chat": {
+      "type": "mocked-local-console",
+      "entrypoint": "/machine"
+    },
+    "voice": {
+      "type": "browser-speech-api",
+      "fallback": "text-input"
+    },
+    "theme": {
+      "storage": "localStorage",
+      "options": ["midnight", "cat-yellow", "graphite"]
+    },
+    "feedback": {
+      "storage": "localStorage",
+      "entrypoint": "/machine"
+    }
+  },
+  "operations": [
+    "product.search",
+    "news.monitor",
+    "sustainability.inspect",
+    "feedback.capture"
+  ],
+  "contentDomains": [
+    "products-services",
+    "sustainability",
+    "investors-news",
+    "careers-culture"
+  ]
+}
